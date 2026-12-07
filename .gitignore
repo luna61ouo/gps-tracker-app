@@ -57,3 +57,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Play 上架的內部工作檔（本機用，不進公開 repo）
+/HANDOFF.md
+/BATON.md
+*.bak-*
+/KNOWLEDGE.md
+/screenshots-android/
+/setup_flutter.sh
+/build_android.sh
+/build_apk_install.sh
+/_archive/

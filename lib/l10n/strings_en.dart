@@ -184,7 +184,7 @@ class AppStringsEn extends AppStrings {
       'Copy the text below and paste it to OpenClaw:\n\n'
       '---\n'
       'Please install GPS Bridge to receive encrypted GPS coordinates from my phone.\n\n'
-      'pip install gps-bridge\n\n'
+      'pip install "gps-bridge @ git+https://github.com/luna61ouo/gps-bridge.git"\n\n'
       'After installation, restart the Gateway, then help me set up GPS tracking (generate keypair and pairing token).\n\n'
       'Project info: https://github.com/luna61ouo/gps-bridge\n'
       '---';

@@ -35,7 +35,10 @@ workflows:
             echo "Restored cert_key from CERT_PRIVATE_KEY env var"
           else
             openssl genrsa -out /tmp/cert_key 2048
-            echo "Generated fresh cert_key (no CERT_PRIVATE_KEY env var found)"
+            echo "Generated a throwaway cert_key (CERT_PRIVATE_KEY not set)."
+            echo "To reuse one key across builds, generate it on your own machine"
+            echo "(openssl genrsa -out cert_key.pem 2048), then store base64 of it"
+            echo "as the secret CERT_PRIVATE_KEY. Never print the key in build logs."
           fi
 
       - name: Fetch signing files (cert + profile, auto-create if missing)
@@ -45,16 +48,6 @@ workflows:
             --type IOS_APP_STORE \
             --certificate-key=@file:/tmp/cert_key \
             --create
-
-      - name: Export signing artifacts for reuse
-        script: |
-          mkdir -p /tmp/signing-export
-          cp /tmp/cert_key /tmp/signing-export/cert_key.pem
-          cp $HOME/Library/MobileDevice/Certificates/*.p12 /tmp/signing-export/ 2>/dev/null || true
-          cp $HOME/Library/MobileDevice/Provisioning\ Profiles/*.mobileprovision /tmp/signing-export/ 2>/dev/null || true
-          ls -la /tmp/signing-export/
-          echo "=== Base64 of cert_key.pem (copy to env var CERT_PRIVATE_KEY) ==="
-          base64 -i /tmp/signing-export/cert_key.pem
 
       - name: Add certs to keychain
         script: keychain add-certificates
@@ -78,7 +71,6 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-      - /tmp/signing-export/*
 
     publishing:
       app_store_connect:
